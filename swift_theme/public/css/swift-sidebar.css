@@ -840,6 +840,33 @@ html[data-swift-themed]:not([data-swift-sidebar-fill="brand"]) .sidebar-header .
     background-color: transparent !important;
 }
 
+/* The same for the box around that image: an image icon is a rounded tile of
+   its own, and a square tint behind it showed at its four corners. */
+html[data-swift-themed]:not([data-swift-sidebar-fill="brand"]) .sidebar-header .sidebar-item-icon:has(img) {
+    background-color: transparent !important;
+}
+
+/* The chevron is a .btn-reset, whose background is `inherit`: under the
+   header's see-through hover tint it took the tint a second time and showed
+   as a darker square. */
+html[data-swift-themed] .body-sidebar .sidebar-header .drop-icon {
+    background-color: transparent;
+}
+
+/* Folded sidebar: the header keeps only its 32px icon, but the 8px side
+   margins above left it 18px wide, so its hover tint was a thin strip behind
+   the icon's left half. Here it is a 40px box (the icon plus a 4px ring),
+   centred on the column, with the icon's 9px corner plus the ring. */
+html[data-swift-themed]:not([data-swift-sidebar-fill="brand"]) .body-sidebar-container:not(.expanded) .sidebar-header {
+    box-sizing: border-box;
+    width: 40px !important;
+    height: 40px;
+    margin: 4px calc((100% - 40px) / 2) !important;
+    padding: 4px !important;
+    overflow: hidden;
+    border-radius: 13px;
+}
+
 /* The person at the bottom, and the collapse arrow beside it. */
 /* Geometry, so the three blocks hang off one edge. The rows sit at
    `margin: 2px 8px` (the .standard-sidebar-item rule below), and the top and

@@ -68,18 +68,27 @@ FALLBACK_LOGO = "/assets/swift_theme/icons/favicon.svg"
 ANIMATED_LOGO = "/assets/swift_theme/icons/quantex-lion.svg"
 
 
+def _site_logo():
+    """The logo this site chose for itself, or None.
+
+    Website Settings > App Logo and Navbar Settings > App Logo are Frappe's own
+    place for it.
+    """
+    return (
+        frappe.get_website_settings("app_logo")
+        or frappe.db.get_single_value("Navbar Settings", "app_logo")
+        or None
+    )
+
+
 def _site_has_its_own_logo():
     """Whether this site has already said what its logo is.
 
-    Website Settings > App Logo and Navbar Settings > App Logo are Frappe's own
-    place for it, and a site that has filled either one has made a decision.
-    The theme steps aside completely at that point - no mark, no resizing, and
-    every app keeps whatever Frappe would have given it.
+    A site that has filled either App Logo has made a decision. The theme
+    steps aside completely at that point - no mark, no resizing, and every app
+    keeps whatever Frappe would have given it.
     """
-    return bool(
-        frappe.get_website_settings("app_logo")
-        or frappe.db.get_single_value("Navbar Settings", "app_logo")
-    )
+    return bool(_site_logo())
 
 
 def _brand_mark():
@@ -146,8 +155,11 @@ def brand_favicon(context=None):
     if not frappe.get_website_settings("splash_image"):
         # The logo reads better here than the favicon: the splash draws it at
         # up to 200px wide, where a tab-sized mark would look starved. Brand
-        # Logo if the site set one, otherwise the theme's mark.
-        context["splash_image"] = s.get("brand_logo") or (
+        # Logo if the theme's settings name one; then the site's own App Logo,
+        # the one its login page already shows - without it a site that had
+        # rebranded everything still flashed the theme's lion on every reload;
+        # only then the theme's mark.
+        context["splash_image"] = s.get("brand_logo") or _site_logo() or (
             ANIMATED_LOGO if _animated_logo_exists() else fallback
         )
 

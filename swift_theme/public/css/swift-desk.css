@@ -163,6 +163,22 @@ html[data-swift-themed] .dt-row-header {
     border: none;
 }
 
+/* The header is a strip of its own above the body, as wide as the visible
+   table, slid sideways (translateX) as the body scrolls. Painted at that
+   width, the colour slid away with it and the columns past the first screen
+   had white titles on white. As wide as its columns, it covers all of them. */
+html[data-swift-themed] .datatable .dt-header,
+html[data-swift-themed] .datatable .dt-header .dt-row {
+    width: max-content;
+    min-width: 100%;
+}
+
+/* The row-number column stays put while the rest scrolls under it, so it
+   needs a solid fill; the header's left end is the gradient's first colour. */
+html[data-swift-themed] .dt-header .dt-cell.dt-cell--col-0 {
+    background: var(--swift-primary, var(--swift-accent)) !important;
+}
+
 html[data-swift-themed] .dt-header .dt-cell,
 html[data-swift-themed] .dt-row-header .dt-cell,
 html[data-swift-themed] .dt-cell--header .dt-cell__content {
@@ -189,9 +205,11 @@ html[data-swift-themed] .dt-row:nth-child(even) .dt-cell {
     background: var(--subtle-fg);
 }
 
+/* Mixed into the card, not see-through: the row-number cell stays put over
+   the scrolling cells, and a see-through tint showed their text under it. */
 html[data-swift-themed] .dt-row:hover .dt-cell,
 html[data-swift-themed] .dt-cell--highlight {
-    background: var(--swift-accent-soft) !important;
+    background: color-mix(in oklab, var(--swift-accent) 14%, var(--card-bg)) !important;
     color: var(--text-color) !important;
 }
 
@@ -1281,15 +1299,18 @@ html[data-swift-themed] .grid-empty {
     background: transparent;
 }
 
-/* Inline-editable cell being typed into */
-html[data-swift-themed] .editable-row .field-area input,
+/* Inline-editable cell being typed into.
+   Not a check box or a radio: Frappe draws their tick as a background image
+   and colour, and the `background` shorthand here wiped both, so a ticked box
+   in an open row showed empty although its value was 1. */
+html[data-swift-themed] .editable-row .field-area input:not([type="checkbox"]):not([type="radio"]),
 html[data-swift-themed] .grid-row .form-control {
     background: var(--control-bg, var(--subtle-fg));
     border: 1px solid var(--border-color);
     color: var(--text-color);
 }
 
-html[data-swift-themed] .editable-row .field-area input:focus,
+html[data-swift-themed] .editable-row .field-area input:not([type="checkbox"]):not([type="radio"]):focus,
 html[data-swift-themed] .grid-row .form-control:focus {
     border-color: var(--swift-accent);
     box-shadow: 0 0 0 2px var(--swift-accent-soft);

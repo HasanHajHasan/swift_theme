@@ -115,6 +115,15 @@
         });
     }
     document.addEventListener("swift:prefs:applied", render);
+    // The glyph colour comes only from the preset's own stylesheet
+    // (themes/<preset>.css), which loads on its own. A render before it lands
+    // finds that colour missing and drops the filter, and nothing on <html>
+    // changes when the sheet arrives, so the icons stayed Frappe's blue until
+    // a reload. Look again whenever a stylesheet finishes loading (load does
+    // not bubble, hence the capture).
+    document.addEventListener("load", function (e) {
+        if (e.target && e.target.tagName === "LINK") render();
+    }, true);
     if (document.body) render();
     else document.addEventListener("DOMContentLoaded", render);
 })();
