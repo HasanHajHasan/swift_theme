@@ -52,6 +52,19 @@ html[data-swift-density] .form-section,
 html[data-swift-density] .layout-main-section {
   padding: var(--swift-space-4);
 }
+/* A section that folds. Folded it is only its heading, and the padding above
+   made that bar 77-97px tall beside Frappe's 52px dashboard boxes
+   (Connections, Parcels) right below it. Its heading's own room above is
+   enough, open or folded alike: top padding only when open dropped the
+   heading 13-23px each time the section opened. The bottom padding is for
+   the fields, so it goes only while folded; the sides stay, so the heading
+   does not move sideways either. */
+html[data-swift-density] .form-section:has(> .section-head.collapsible) {
+  padding-top: 0;
+}
+html[data-swift-density] .form-section:has(> .section-head.collapsed) {
+  padding-bottom: 0;
+}
 html[data-swift-density] .form-control {
   padding: calc(var(--swift-space-2) - 2px) var(--swift-space-3);
 }

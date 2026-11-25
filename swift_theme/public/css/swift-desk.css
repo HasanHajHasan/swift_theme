@@ -193,6 +193,13 @@ html[data-swift-themed] .dt-cell--header .dt-dropdown svg {
     fill: currentColor;
 }
 
+/* The column menu button, shown on a hovered title, keeps the datatable's
+   light header-cell fill, which the theme paints over everywhere else: its
+   white arrow sat on white, a blank square. */
+html[data-swift-themed] .dt-header .dt-dropdown__toggle {
+    background: transparent;
+}
+
 /* Body cells follow the theme surface, not a fixed light grey */
 html[data-swift-themed] .dt-cell {
     background: var(--card-bg);
@@ -206,8 +213,11 @@ html[data-swift-themed] .dt-row:nth-child(even) .dt-cell {
 }
 
 /* Mixed into the card, not see-through: the row-number cell stays put over
-   the scrolling cells, and a see-through tint showed their text under it. */
-html[data-swift-themed] .dt-row:hover .dt-cell,
+   the scrolling cells, and a see-through tint showed their text under it.
+   Body rows only (.dt-scrollable): the header's title and filter rows are
+   .dt-row too, and this pale fill under their white text made a hovered
+   header unreadable. */
+html[data-swift-themed] .dt-scrollable .dt-row:hover .dt-cell,
 html[data-swift-themed] .dt-cell--highlight {
     background: color-mix(in oklab, var(--swift-accent) 14%, var(--card-bg)) !important;
     color: var(--text-color) !important;

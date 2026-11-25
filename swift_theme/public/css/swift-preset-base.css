@@ -55,6 +55,15 @@ html[data-swift-themed] .form-section {
   border: 1px solid var(--border-color);
 }
 
+/* A section that folds draws a line under itself only, as Frappe's dashboard
+   boxes below it do; the line above comes from the section before it. With
+   its own top line too, two folded sections in a row met in a 2px line and
+   each stood 1px taller than a dashboard box. Open or folded alike, so the
+   heading does not drop by that line when it opens. */
+html[data-swift-themed] .form-section:has(> .section-head.collapsible) {
+  border-top-width: 0;
+}
+
 /* The page area is not a card. Painting it as one covered the viewport on
    every route, which is why no backdrop was ever visible: it was drawn
    correctly and then hidden behind a full-page opaque slab. Frappe itself only
