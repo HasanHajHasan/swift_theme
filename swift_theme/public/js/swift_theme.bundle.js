@@ -17,6 +17,7 @@ import "./swift-mode-observer.js";
 import "./swift-theme-dialog.js";
 import "./swift-palette.js";
 import "./swift-calendar.js";
+import "./swift-list-select.js";
 import "./swift-orgchart.js";
 import "./swift-sidebar.js";
 import "./swift-icon-tint.js";

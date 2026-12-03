@@ -44,13 +44,19 @@ html:not([data-swift-themed]) body {
    ============================================ */
 
 /* ---------------- List view ---------------- */
+/* clip, not hidden: both cut the rounded corners, but hidden makes each row a
+   scroll box of its own, and Frappe's right-hand column (time, likes, and on
+   the title row "20 of 102") is pinned to the right edge with position:
+   sticky against the list's scroll box. Inside a hidden row it no longer
+   stuck: on a list wider than the window it sat off to the right, behind the
+   sideways scroll. */
 html[data-swift-themed] .list-row-container,
 html[data-swift-themed] .report-summary {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: var(--swift-radius, 12px);
     box-shadow: var(--swift-shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.06));
-    overflow: hidden;
+    overflow: clip;
 }
 
 html[data-swift-themed] .report-summary {
